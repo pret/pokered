@@ -7,7 +7,7 @@ LoadTilesetHeader:
 	add a
 	ld b, a
 	add a
-	add b ; a = tileset * 12
+	add b ; a = tileset * TILESET_HEADER_SIZE
 	jr nc, .noCarry
 	inc d
 .noCarry
@@ -15,7 +15,7 @@ LoadTilesetHeader:
 	ld hl, Tilesets
 	add hl, de
 	ld de, wTilesetBank
-	ld c, $b
+	ld c, TILESET_HEADER_SIZE - 1
 .copyTilesetHeaderLoop
 	ld a, [hli]
 	ld [de], a
